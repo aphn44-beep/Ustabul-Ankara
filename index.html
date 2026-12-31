@@ -3,67 +3,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ustabul Ankara | Güvenilir İnşaat ve Tadilat Platformu</title>
-  <script src="https://jsdelivr.net"></script>
+  <title>Ustabul Ankara</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background-color: #f1f5f9; color: #1e293b; line-height: 1.5; padding-bottom: 40px; }
-    nav { background: linear-gradient(135deg, #d97706, #b45309); color: white; padding: 14px 16px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
-    .nav-container { max-width: 960px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .logo { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.5px; display: flex; align-items: center; gap: 6px; }
-    .nav-buttons { display: flex; gap: 6px; }
-    .nav-btn { background: rgba(255,255,255,0.2); border: none; color: white; padding: 7px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.2s; }
-    .nav-btn:hover, .nav-btn.active { background: white; color: #b45309; }
-    .container { max-width: 960px; margin: 0 auto; padding: 16px; }
-    .hero { background: white; border-radius: 14px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-left: 5px solid #d97706; }
-    .hero h1 { font-size: 1.45rem; color: #0f172a; margin-bottom: 6px; }
-    .hero p { font-size: 0.9rem; color: #64748b; margin-bottom: 14px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+    body { background: #f1f5f9; color: #1e293b; padding-bottom: 40px; }
+    nav { background: #d97706; color: white; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.2rem; font-weight: bold; }
+    .nav-btn { background: rgba(255,255,255,0.2); border: none; color: white; padding: 7px 12px; border-radius: 6px; font-weight: bold; cursor: pointer; margin-left: 4px; }
+    .nav-btn.active { background: white; color: #b45309; }
+    .container { max-width: 800px; margin: 0 auto; padding: 16px; }
+    .hero { background: white; border-radius: 12px; padding: 18px; margin-bottom: 18px; border-left: 5px solid #d97706; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+    .hero h1 { font-size: 1.35rem; margin-bottom: 6px; }
+    .hero p { font-size: 0.9rem; color: #64748b; margin-bottom: 12px; }
     .filter-box { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .filter-box button { grid-column: span 2; }
-    @media (min-width: 640px) {
-      .filter-box { grid-template-columns: 1fr 1fr auto; }
-      .filter-box button { grid-column: auto; }
-    }
-    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; background: #fff; color: #1e293b; outline: none; }
-    input:focus, select:focus, textarea:focus { border-color: #d97706; box-shadow: 0 0 0 3px rgba(217,119,6,0.15); }
-    .btn-primary { background: #d97706; color: white; border: none; padding: 11px 18px; border-radius: 8px; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: 0.2s; }
-    .btn-primary:hover { background: #b45309; }
-    .btn-dark { background: #1e293b; color: white; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
-    .section-header { display: flex; justify-content: space-between; align-items: center; margin: 24px 0 12px; }
-    .section-title { font-size: 1.2rem; font-weight: 700; color: #0f172a; }
-    .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-    @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
-    .card { background: white; border-radius: 12px; padding: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; display: flex; flex-direction: column; justify-content: space-between; }
-    .card-badge { display: inline-block; background: #fef3c7; color: #b45309; font-size: 0.75rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
-    .card-location { font-size: 0.8rem; color: #64748b; font-weight: 600; }
-    .card h3 { font-size: 1.05rem; color: #0f172a; margin-bottom: 6px; }
-    .card p { font-size: 0.88rem; color: #475569; margin-bottom: 12px; }
-    .card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid #f1f5f9; }
-    .call-btn { background: #16a34a; color: white; text-decoration: none; padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; }
-    .form-card { background: white; border-radius: 12px; padding: 18px; margin-top: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
-    .form-group { margin-bottom: 10px; }
+    input, select, textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; margin-bottom: 8px; }
+    .btn-primary { background: #d97706; color: white; border: none; padding: 11px; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; }
+    .btn-dark { background: #1e293b; color: white; border: none; padding: 11px; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; }
+    .card { background: white; border-radius: 10px; padding: 15px; margin-bottom: 12px; border: 1px solid #e2e8f0; box-shadow: 0 2px 4px rgba(0,0,0,0.04); }
+    .badge { background: #fef3c7; color: #b45309; font-size: 0.75rem; font-weight: bold; padding: 3px 8px; border-radius: 5px; }
+    .call-btn { background: #16a34a; color: white; text-decoration: none; padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; font-weight: bold; display: inline-block; margin-top: 8px; }
     .hidden { display: none; }
   </style>
 </head>
 <body>
-
   <nav>
-    <div class="nav-container">
-      <div class="logo">🏗️ Ustabul Ankara</div>
-      <div class="nav-buttons">
-        <button class="nav-btn active" onclick="sekmeDegistir('vitrin', this)">Usta Vitrini</button>
-        <button class="nav-btn" onclick="sekmeDegistir('ilanlar', this)">İş İlanları</button>
-        <button class="nav-btn" onclick="sekmeDegistir('ekle', this)">+ Ekle</button>
-      </div>
+    <div class="logo">Ustabul Ankara</div>
+    <div>
+      <button class="nav-btn active" onclick="sekme('vitrin', this)">Ustalar</button>
+      <button class="nav-btn" onclick="sekme('ilanlar', this)">İlanlar</button>
+      <button class="nav-btn" onclick="sekme('ekle', this)">+ Ekle</button>
     </div>
   </nav>
 
   <div class="container">
     <div class="hero">
       <h1>Ankara'daki Uzman Ustaları Keşfet</h1>
-      <p>Çankaya, Keçiören, Mamak, Yenimahalle ve tüm ilçelerde güvenilir inşaat & tadilat ustaları.</p>
+      <p>Çankaya, Keçiören, Mamak, Yenimahalle ve tüm ilçelerde güvenilir inşaat ve tadilat ustaları.</p>
       <div class="filter-box">
-        <select id="filtreIlce">
+        <select id="fIlce">
           <option value="">Tüm İlçeler (Ankara)</option>
           <option value="Mamak">Mamak</option>
           <option value="Çankaya">Çankaya</option>
@@ -71,92 +49,113 @@
           <option value="Yenimahalle">Yenimahalle</option>
           <option value="Etimesgut">Etimesgut</option>
           <option value="Sincan">Sincan</option>
-          <option value="Altındağ">Altındağ</option>
-          <option value="Pursaklar">Pursaklar</option>
-          <option value="Gölbaşı">Gölbaşı</option>
         </select>
-        <select id="filtreAlan">
-          <option value="">Tüm Uzmanlık Alanları</option>
+        <select id="fAlan">
+          <option value="">Tüm Uzmanlıklar</option>
           <option value="Boya & Badana">Boya & Badana</option>
           <option value="Alçıpan & Asma Tavan">Alçıpan & Asma Tavan</option>
           <option value="Fayans & Seramik">Fayans & Seramik</option>
           <option value="Su Tesisatı">Su Tesisatı</option>
           <option value="Elektrik Tesisatı">Elektrik Tesisatı</option>
           <option value="Komple Tadilat">Komple Tadilat</option>
-          <option value="Mantolama & Dış Cephe">Mantolama & Dış Cephe</option>
         </select>
-        <button class="btn-primary" onclick="ustalariFiltrele()">Ustaları Filtrele</button>
+        <button class="btn-primary" onclick="filtrele()">Ustaları Filtrele</button>
       </div>
     </div>
 
-    <div id="bolum-vitrin">
-      <div class="section-header">
-        <h2 class="section-title">Öne Çıkan Ustalar</h2>
+    <div id="b-vitrin"><div id="ustaListe"></div></div>
+    <div id="b-ilanlar" class="hidden"><div id="ilanListe"></div></div>
+
+    <div id="b-ekle" class="hidden">
+      <div class="card">
+        <h3 style="margin-bottom:10px;">Müşteri: İş İlanı Aç</h3>
+        <input type="text" id="mAd" placeholder="Adınız Soyadınız">
+        <input type="text" id="iBaslik" placeholder="İlan Başlığı (Örn: 3+1 Boya Badana)">
+        <select id="iIlce"><option value="Mamak">Mamak</option><option value="Çankaya">Çankaya</option><option value="Keçiören">Keçiören</option><option value="Yenimahalle">Yenimahalle</option></select>
+        <select id="iAlan"><option value="Boya & Badana">Boya & Badana</option><option value="Fayans & Seramik">Fayans & Seramik</option><option value="Su Tesisatı">Su Tesisatı</option><option value="Komple Tadilat">Komple Tadilat</option></select>
+        <textarea id="iDetay" rows="2" placeholder="İş detayı..."></textarea>
+        <input type="tel" id="iTel" placeholder="Telefon (05XX XXX XX XX)">
+        <button class="btn-primary" onclick="ilanEkle()">İlanı Yayınla</button>
       </div>
-      <div id="ustaListesi" class="grid"></div>
+
+      <div class="card">
+        <h3 style="margin-bottom:10px;">Usta: Vitrine Kayıt Ol</h3>
+        <input type="text" id="uAd" placeholder="Usta / Firma Adı">
+        <select id="uIlce"><option value="Mamak">Mamak</option><option value="Çankaya">Çankaya</option><option value="Keçiören">Keçiören</option><option value="Yenimahalle">Yenimahalle</option></select>
+        <select id="uAlan"><option value="Boya & Badana">Boya & Badana</option><option value="Fayans & Seramik">Fayans & Seramik</option><option value="Su Tesisatı">Su Tesisatı</option><option value="Komple Tadilat">Komple Tadilat</option></select>
+        <textarea id="uAciklama" rows="2" placeholder="Tecrübeniz..."></textarea>
+        <input type="tel" id="uTel" placeholder="Telefon (05XX XXX XX XX)">
+        <button class="btn-dark" onclick="ustaEkle()">Usta Olarak Kaydol</button>
+      </div>
     </div>
+  </div>
 
-    <div id="bolum-ilanlar" class="hidden">
-      <div class="section-header">
-        <h2 class="section-title">Güncel Tadilat İlanları</h2>
-        <button class="btn-dark" onclick="sekmeDegistir('ekle')">+ Yeni İlan Aç</button>
-      </div>
-      <div id="ilanListesi" class="grid"></div>
-    </div>
+  <script>
+    let ustalar = JSON.parse(localStorage.getItem('ub_ustalar')) || [
+      { ad: "Ahmet Yılmaz Dekorasyon", ilce: "Mamak", alan: "Boya & Badana", aciklama: "15 yıllık tecrübe ile iç cephe boya ve alçı sıva işleri.", tel: "05320000001" },
+      { ad: "Başkent Seramik & Fayans", ilce: "Çankaya", alan: "Fayans & Seramik", aciklama: "Banyo, mutfak yenileme ve granit döşeme işleri.", tel: "05320000002" },
+      { ad: "Öztürk Sıhhi Tesisat", ilce: "Yenimahalle", alan: "Su Tesisatı", aciklama: "Kırmadan su kaçağı tespiti ve kombi petek montajı.", tel: "05320000003" }
+    ];
+    let ilanlar = JSON.parse(localStorage.getItem('ub_ilanlar')) || [
+      { musteri: "Mehmet K.", baslik: "3+1 Daire Komple Boya Badana", ilce: "Mamak", alan: "Boya & Badana", detay: "Boş dairenin tavan ve duvarları boyanacak.", tel: "05330000001" }
+    ];
 
-    <div id="bolum-ekle" class="hidden">
-      <div class="form-card">
-        <h2 class="section-title" style="margin-bottom:12px;">Müşteri: İş İlanı Aç</h2>
-        <div class="form-group"><input type="text" id="musteriAd" placeholder="Adınız Soyadınız"></div>
-        <div class="form-group"><input type="text" id="ilanBaslik" placeholder="İlan Başlığı (Örn: 3+1 Boya Badana)"></div>
-        <div class="form-group" style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-          <select id="ilanIlce">
-            <option value="Mamak">Mamak</option>
-            <option value="Çankaya">Çankaya</option>
-            <option value="Keçiören">Keçiören</option>
-            <option value="Yenimahalle">Yenimahalle</option>
-            <option value="Etimesgut">Etimesgut</option>
-            <option value="Sincan">Sincan</option>
-            <option value="Altındağ">Altındağ</option>
-            <option value="Pursaklar">Pursaklar</option>
-            <option value="Gölbaşı">Gölbaşı</option>
-          </select>
-          <select id="ilanAlan">
-            <option value="Boya & Badana">Boya & Badana</option>
-            <option value="Alçıpan & Asma Tavan">Alçıpan & Asma Tavan</option>
-            <option value="Fayans & Seramik">Fayans & Seramik</option>
-            <option value="Su Tesisatı">Su Tesisatı</option>
-            <option value="Elektrik Tesisatı">Elektrik Tesisatı</option>
-            <option value="Komple Tadilat">Komple Tadilat</option>
-          </select>
-        </div>
-        <div class="form-group"><textarea id="ilanDetay" rows="3" placeholder="İş detayı ve açıklaması..."></textarea></div>
-        <div class="form-group"><input type="tel" id="ilanTel" placeholder="Telefon (05XX XXX XX XX)"></div>
-        <button class="btn-primary" style="width:100%;" onclick="ilanEkle()">İlanı Yayınla</button>
-      </div>
+    function sekme(ad, btn) {
+      document.getElementById('b-vitrin').classList.add('hidden');
+      document.getElementById('b-ilanlar').classList.add('hidden');
+      document.getElementById('b-ekle').classList.add('hidden');
+      document.getElementById('b-' + ad).classList.remove('hidden');
+      if (btn) {
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+    }
 
-      <div class="form-card">
-        <h2 class="section-title" style="margin-bottom:12px;">Usta: Vitrine Kayıt Ol</h2>
-        <div class="form-group"><input type="text" id="ustaAd" placeholder="Usta / Firma Adı"></div>
-        <div class="form-group" style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-          <select id="ustaIlce">
-            <option value="Mamak">Mamak</option>
-            <option value="Çankaya">Çankaya</option>
-            <option value="Keçiören">Keçiören</option>
-            <option value="Yenimahalle">Yenimahalle</option>
-            <option value="Etimesgut">Etimesgut</option>
-            <option value="Sincan">Sincan</option>
-            <option value="Altındağ">Altındağ</option>
-            <option value="Pursaklar">Pursaklar</option>
-            <option value="Gölbaşı">Gölbaşı</option>
-          </select>
-          <select id="ustaAlan">
-            <option value="Boya & Badana">Boya & Badana</option>
-            <option value="Alçıpan & Asma Tavan">Alçıpan & Asma Tavan</option>
-            <option value="Fayans & Seramik">Fayans & Seramik</option>
-            <option value="Su Tesisatı">Su Tesisatı</option>
-            <option value="Elektrik Tesisatı">Elektrik Tesisatı</option>
-            <option value="Komple Tadilat">Komple Tadilat</option>
-          </select>
-        </div>
-        <div class="form-group"><textarea id="ustaAciklama" rows="3" placeholder="Tecrübeniz ve yaptığınız işler..."></textarea></div>
+    function cizUsta(liste) {
+      document.getElementById('ustaListe').innerHTML = liste.map(u =>
+        '<div class="card"><span class="badge">' + u.alan + ' - ' + u.ilce + '</span>' +
+        '<h3 style="margin:6px 0;">' + u.ad + '</h3><p style="font-size:0.9rem;color:#475569;">' + u.aciklama + '</p>' +
+        '<a href="tel:' + u.tel + '" class="call-btn">Hemen Ara</a></div>'
+      ).join('');
+    }
+
+    function cizIlan(liste) {
+      document.getElementById('ilanListe').innerHTML = liste.map(i =>
+        '<div class="card"><span class="badge">' + i.alan + ' - ' + i.ilce + '</span>' +
+        '<h3 style="margin:6px 0;">' + i.baslik + '</h3><p style="font-size:0.9rem;color:#475569;">' + i.detay + '</p>' +
+        '<div style="font-size:0.8rem;color:#64748b;margin-top:4px;">İlan Sahibi: ' + i.musteri + '</div>' +
+        '<a href="tel:' + i.tel + '" class="call-btn">Teklif Ver</a></div>'
+      ).join('');
+    }
+
+    function filtrele() {
+      const ilce = document.getElementById('fIlce').value;
+      const alan = document.getElementById('fAlan').value;
+      cizUsta(ustalar.filter(u => (!ilce || u.ilce === ilce) && (!alan || u.alan === alan)));
+    }
+
+    function ilanEkle() {
+      const yeni = { musteri: document.getElementById('mAd').value, baslik: document.getElementById('iBaslik').value, ilce: document.getElementById('iIlce').value, alan: document.getElementById('iAlan').value, detay: document.getElementById('iDetay').value, tel: document.getElementById('iTel').value };
+      if (!yeni.musteri || !yeni.baslik || !yeni.tel) return alert("Lütfen ad, başlık ve telefon girin.");
+      ilanlar.unshift(yeni);
+      localStorage.setItem('ub_ilanlar', JSON.stringify(ilanlar));
+      cizIlan(ilanlar);
+      alert("İlanınız yayınlandı!");
+      sekme('ilanlar');
+    }
+
+    function ustaEkle() {
+      const yeni = { ad: document.getElementById('uAd').value, ilce: document.getElementById('uIlce').value, alan: document.getElementById('uAlan').value, aciklama: document.getElementById('uAciklama').value, tel: document.getElementById('uTel').value };
+      if (!yeni.ad || !yeni.tel) return alert("Lütfen usta adı ve telefon girin.");
+      ustalar.unshift(yeni);
+      localStorage.setItem('ub_ustalar', JSON.stringify(ustalar));
+      cizUsta(ustalar);
+      alert("Kaydınız eklendi!");
+      sekme('vitrin');
+    }
+
+    cizUsta(ustalar);
+    cizIlan(ilanlar);
+  </script>
+</body>
+</html>
