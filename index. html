@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ustabul Ankara | Güvenilir Tadilat & İnşaat Ustaları</title>
+    <script src="https://tailwindcss.com"></script>
+    <script src="https://jsdelivr.net"></script>
+    <link rel="stylesheet" href="https://cloudflare.com">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+
+    <nav class="bg-amber-600 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-helmet-safety text-2xl"></i>
+                <span class="font-bold text-xl tracking-tight">Ustabul <span class="font-light text-amber-200">Ankara</span></span>
+            </div>
+            <div class="flex space-x-2 text-sm font-medium">
+                <button onclick="showSection('ustalar')" id="btn-ustalar" class="px-3 py-1.5 rounded-lg bg-amber-800 transition">Usta Vitrini</button>
+                <button onclick="showSection('ilanlar')" id="btn-ilanlar" class="px-3 py-1.5 rounded-lg hover:bg-amber-700 transition">İş İlanları</button>
+                <button onclick="showSection('ekle')" id="btn-ekle" class="px-3 py-1.5 rounded-lg bg-white text-amber-700 font-semibold shadow-sm hover:bg-amber-50 transition">+ Ekle</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-4 py-6">
+        <!-- BÖLÜM 1: USTA VİTRİNİ -->
+        <section id="sec-ustalar" class="space-y-6">
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+                <h1 class="text-xl font-bold text-slate-800 mb-3">Ankara'daki Uzman Ustaları Keşfet</h1>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <select id="filter-ilce" onchange="ustalariGetir()" class="border border-slate-300 rounded-lg p-2.5 text-sm bg-white">
+                        <option value="">Tüm İlçeler (Ankara)</option>
+                        <option value="Mamak">Mamak</option>
+                        <option value="Çankaya">Çankaya</option>
+                        <option value="Keçiören">Keçiören</option>
+                        <option value="Yenimahalle">Yenimahalle</option>
+                        <option value="Etimesgut">Etimesgut</option>
+                        <option value="Sincan">Sincan</option>
+                        <option value="Altındağ">Altındağ</option>
+                        <option value="Pursaklar">Pursaklar</option>
+                        <option value="Gölbaşı">Gölbaşı</option>
+                    </select>
+                    <select id="filter-kategori" onchange="ustalariGetir()" class="border border-slate-300 rounded-lg p-2.5 text-sm bg-white">
+                        <option value="">Tüm Uzmanlık Alanları</option>
+                        <option value="Boya & Badana">Boya & Badana</option>
+                        <option value="Su Tesisatı">Su Tesisatı</option>
+                        <option value="Elektrik">Elektrik</option>
+                        <option value="Fayans & Seramik">Fayans & Seramik</option>
+                        <option value="Alçıpan & Asma Tavan">Alçıpan & Asma Tavan</option>
+                        <option value="Komple Tadilat">Komple Tadilat</option>
+                    </select>
+                    <button onclick="ustalariGetir()" class="bg-amber-600 hover:bg-amber-700 text-white font-medium rounded-lg p-2.5 text-sm transition">
+                        <i class="fa-solid fa-magnifying-glass mr-1"></i> Ustaları Filtrele
+                    </button>
+                </div>
+            </div>
+            <div id="ustalar-listesi" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="col-span-full text-center py-10 text-slate-400">Ustalar yükleniyor...</div>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 2: İŞ İLANLARI -->
+        <section id="sec-ilanlar" class="hidden space-y-6">
+            <div class="flex justify-between items-center">
+                <h2 class="text-xl font-bold text-slate-800">Güncel Tadilat İlanları</h2>
+                <button onclick="showSection('ekle')" class="text-sm bg-amber-600 text-white px-3 py-1.5 rounded-lg hover:bg-amber-700">+ Yeni İlan Aç</button>
+            </div>
+            <div id="ilanlar-listesi" class="space-y-4">
+                <div class="text-center py-10 text-slate-400">İlanlar yükleniyor...</div>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 3: EKLEME FORMLARI -->
+        <section id="sec-ekle" class="hidden grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <h2 class="text-lg font-bold text-amber-700 mb-4"><i class="fa-solid fa-clipboard-list mr-2"></i>Müşteri: İş İlanı Aç</h2>
+                <form onsubmit="ilanEkle(event)" class="space-y-3 text-sm">
+                    <input type="text" id="ilan-musteri" required placeholder="Adınız Soyadınız" class="w-full border border-slate-300 rounded-lg p-2.5">
+                    <input type="text" id="ilan-baslik" required placeholder="İlan Başlığı (Örn: 3+1 Boya Badana)" class="w-full border border-slate-300 rounded-lg p-2.5">
+                    <div class="grid grid-cols-2 gap-2">
+                        <select id="ilan-ilce" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white">
+                            <option value="Mamak">Mamak</option>
+                            <option value="Çankaya">Çankaya</option>
+                            <option value="Keçiören">Keçiören</option>
+                            <option value="Yenimahalle">Yenimahalle</option>
+                            <option value="Etimesgut">Etimesgut</option>
+                            <option value="Sincan">Sincan</option>
+                            <option value="Altındağ">Altındağ</option>
+                        </select>
+                        <select id="ilan-kategori" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white">
+                            <option value="Boya & Badana">Boya & Badana</option>
+                            <option value="Su Tesisatı">Su Tesisatı</option>
+                            <option value="Elektrik">Elektrik</option>
+                            <option value="Fayans & Seramik">Fayans & Seramik</option>
+                            <option value="Komple Tadilat">Komple Tadilat</option>
+                        </select>
+                    </div>
+                    <textarea id="ilan-aciklama" rows="3" required placeholder="İş detayı ve açıklaması..." class="w-full border border-slate-300 rounded-lg p-2.5"></textarea>
+                    <input type="tel" id="ilan-telefon" required placeholder="Telefon (05XX XXX XX XX)" class="w-full border border-slate-300 rounded-lg p-2.5">
+                    <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold py-2.5 rounded-lg transition">İlanı Yayınla</button>
+                </form>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <h2 class="text-lg font-bold text-slate-800 mb-4"><i class="fa-solid fa-user-gear mr-2"></i>Usta: Vitrine Kayıt Ol</h2>
+                <form onsubmit="ustaEkle(event)" class="space-y-3 text-sm">
+                    <input type="text" id="usta-ad" required placeholder="Usta / Firma Adı" class="w-full border border-slate-300 rounded-lg p-2.5">
+                    <div class="grid grid-cols-2 gap-2">
+                        <select id="usta-ilce" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white">
+                            <option value="Mamak">Mamak</option>
+                            <option value="Çankaya">Çankaya</option>
+                            <option value="Keçiören">Keçiören</option>
+                            <option value="Yenimahalle">Yenimahalle</option>
+                            <option value="Etimesgut">Etimesgut</option>
+                            <option value="Sincan">Sincan</option>
+                            <option value="Altındağ">Altındağ</option>
+                        </select>
+                        <select id="usta-kategori" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white">
+                            <option value="Boya & Badana">Boya & Badana</option>
+                            <option value="Su Tesisatı">Su Tesisatı</option>
+                            <option value="Elektrik">Elektrik</option>
+                            <option value="Fayans & Seramik">Fayans & Seramik</option>
+                            <option value="Alçıpan & Asma Tavan">Alçıpan & Asma Tavan</option>
+                            <option value="Komple Tadilat">Komple Tadilat</option>
+                        </select>
+                    </div>
+                    <textarea id="usta-aciklama" rows="3" required placeholder="Tecrübeniz ve yaptığınız işler..." class="w-full border border-slate-300 rounded-lg p-2.5"></textarea>
+                    <input type="tel" id="usta-telefon" required placeholder="İletişim Telefonu (05XX XXX XX XX)" class="w-full border border-slate-300 rounded-lg p-2.5">
+                    <button type="submit" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-semibold py-2.5 rounded-lg transition">Usta Profilini Oluştur</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- TEKLİF MODAL -->
+    <div id="teklif-modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-xl max-w-md w-full p-6 space-y-4">
+            <div class="flex justify-between items-center">
