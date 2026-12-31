@@ -100,11 +100,6 @@
       { ad: "Öztürk Sıhhi Tesisat", ilce: "Yenimahalle", alan: "Su Tesisatı", aciklama: "Kırmadan su kaçağı tespiti ve kombi petek montajı.", tel: "05320000003" }
     ];
     let ilanlar = [{ musteri: "Mehmet K.", baslik: "3+1 Daire Komple Boya Badana", ilce: "Mamak", alan: "Boya & Badana", detay: "Boş dairenin tavan ve duvarları boyanacak.", tel: "05330000001" }];
-    function sekme(ad, btn) {
-      ['vitrin','ilanlar','ekle'].forEach(s => document.getElementById('b-' + s).classList.add('hidden'));
-      document.getElementById('b-' + ad).classList.remove('hidden');
-      if (btn) { document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
-    }
     function ciz(id, liste, usta) {
       const k = document.getElementById(id); k.innerHTML = '';
       if (!liste.length) { k.textContent = 'Kayıt bulunamadı.'; return; }
@@ -124,6 +119,13 @@
         r.append(c1, c2); d.append(r); k.append(d);
       });
     }
+    ciz('ustaListe', ustalar, true);
+    ciz('ilanListe', ilanlar, false);
+    function sekme(ad, btn) {
+      ['vitrin','ilanlar','ekle'].forEach(s => document.getElementById('b-' + s).classList.add('hidden'));
+      document.getElementById('b-' + ad).classList.remove('hidden');
+      if (btn) { document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+    }
     function filtrele() { ciz('ustaListe', ustalar.filter(u => (!fIlce.value || u.ilce === fIlce.value) && (!fAlan.value || u.alan === fAlan.value)), true); }
     async function kaydet(tip) {
       const u = tip === 'usta';
@@ -133,5 +135,3 @@
       try { await fetch(SB + (u ? 'ustalar' : 'ilanlar'), { method: 'POST', headers: HDR, body: JSON.stringify(v) }); } catch (e) {}
       alert('Kaydınız eklendi!'); sekme(u ? 'vitrin' : 'ilanlar');
     }
-    ciz('ustaListe', ustalar, true);
-    ciz('ilanListe', ilanlar, false);
