@@ -4,51 +4,35 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ustabul Ankara | Güvenilir İnşaat ve Tadilat Platformu</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://jsdelivr.net"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background-color: #f1f5f9; color: #1e293b; line-height: 1.5; padding-bottom: 40px; }
-    
-    /* Üst Menü */
     nav { background: linear-gradient(135deg, #d97706, #b45309); color: white; padding: 14px 16px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
     .nav-container { max-width: 960px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
     .logo { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.5px; display: flex; align-items: center; gap: 6px; }
     .nav-buttons { display: flex; gap: 6px; }
     .nav-btn { background: rgba(255,255,255,0.2); border: none; color: white; padding: 7px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.2s; }
     .nav-btn:hover, .nav-btn.active { background: white; color: #b45309; }
-
-    /* Ana Konteyner */
     .container { max-width: 960px; margin: 0 auto; padding: 16px; }
-
-    /* Hero / Üst Karşılama */
     .hero { background: white; border-radius: 14px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-left: 5px solid #d97706; }
     .hero h1 { font-size: 1.45rem; color: #0f172a; margin-bottom: 6px; }
     .hero p { font-size: 0.9rem; color: #64748b; margin-bottom: 14px; }
-
-    /* Filtre Alanı */
     .filter-box { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .filter-box button { grid-column: span 2; }
     @media (min-width: 640px) {
       .filter-box { grid-template-columns: 1fr 1fr auto; }
       .filter-box button { grid-column: auto; }
     }
-
-    /* Form Elemanları */
     input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; background: #fff; color: #1e293b; outline: none; }
     input:focus, select:focus, textarea:focus { border-color: #d97706; box-shadow: 0 0 0 3px rgba(217,119,6,0.15); }
-    
     .btn-primary { background: #d97706; color: white; border: none; padding: 11px 18px; border-radius: 8px; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: 0.2s; }
     .btn-primary:hover { background: #b45309; }
     .btn-dark { background: #1e293b; color: white; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
-
-    /* Bölüm Başlıkları */
     .section-header { display: flex; justify-content: space-between; align-items: center; margin: 24px 0 12px; }
     .section-title { font-size: 1.2rem; font-weight: 700; color: #0f172a; }
-
-    /* Kartlar (Usta & İlan) */
     .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
     @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
-    
     .card { background: white; border-radius: 12px; padding: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; display: flex; flex-direction: column; justify-content: space-between; }
     .card-badge { display: inline-block; background: #fef3c7; color: #b45309; font-size: 0.75rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
     .card-location { font-size: 0.8rem; color: #64748b; font-weight: 600; }
@@ -56,8 +40,6 @@
     .card p { font-size: 0.88rem; color: #475569; margin-bottom: 12px; }
     .card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid #f1f5f9; }
     .call-btn { background: #16a34a; color: white; text-decoration: none; padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; }
-
-    /* Form Kutuları */
     .form-card { background: white; border-radius: 12px; padding: 18px; margin-top: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
     .form-group { margin-bottom: 10px; }
     .hidden { display: none; }
@@ -65,7 +47,6 @@
 </head>
 <body>
 
-  <!-- Üst Menü -->
   <nav>
     <div class="nav-container">
       <div class="logo">🏗️ Ustabul Ankara</div>
@@ -78,7 +59,6 @@
   </nav>
 
   <div class="container">
-    <!-- Karşılama & Filtre -->
     <div class="hero">
       <h1>Ankara'daki Uzman Ustaları Keşfet</h1>
       <p>Çankaya, Keçiören, Mamak, Yenimahalle ve tüm ilçelerde güvenilir inşaat & tadilat ustaları.</p>
@@ -109,7 +89,6 @@
       </div>
     </div>
 
-    <!-- 1. SEKME: USTA VİTRİNİ -->
     <div id="bolum-vitrin">
       <div class="section-header">
         <h2 class="section-title">Öne Çıkan Ustalar</h2>
@@ -117,7 +96,6 @@
       <div id="ustaListesi" class="grid"></div>
     </div>
 
-    <!-- 2. SEKME: İŞ İLANLARI -->
     <div id="bolum-ilanlar" class="hidden">
       <div class="section-header">
         <h2 class="section-title">Güncel Tadilat İlanları</h2>
@@ -126,7 +104,6 @@
       <div id="ilanListesi" class="grid"></div>
     </div>
 
-    <!-- 3. SEKME: KAYIT & İLAN EKLEME -->
     <div id="bolum-ekle" class="hidden">
       <div class="form-card">
         <h2 class="section-title" style="margin-bottom:12px;">Müşteri: İş İlanı Aç</h2>
@@ -177,4 +154,9 @@
             <option value="Boya & Badana">Boya & Badana</option>
             <option value="Alçıpan & Asma Tavan">Alçıpan & Asma Tavan</option>
             <option value="Fayans & Seramik">Fayans & Seramik</option>
-
+            <option value="Su Tesisatı">Su Tesisatı</option>
+            <option value="Elektrik Tesisatı">Elektrik Tesisatı</option>
+            <option value="Komple Tadilat">Komple Tadilat</option>
+          </select>
+        </div>
+        <div class="form-group"><textarea id="ustaAciklama" rows="3" placeholder="Tecrübeniz ve yaptığınız işler..."></textarea></div>
