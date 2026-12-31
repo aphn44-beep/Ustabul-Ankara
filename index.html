@@ -70,14 +70,17 @@
     </div>
   </div>
   <script>
+    const SB='https://'+'nacrqkxiqkrqpflibwpv.supabase.co/rest/v1/';
+    const KEY='sb_publishable_sa6bRtJ0P9sGfdOyKPmOwg_PtDnybYg';
+    const HDR={apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'};
     const ilceler=["Akyurt","Altındağ","Ayaş","Bala","Beypazarı","Çamlıdere","Çankaya","Çubuk","Elmadağ","Etimesgut","Evren","Gölbaşı","Güdül","Haymana","Kahramankazan","Kalecik","Keçiören","Kızılcahamam","Mamak","Nallıhan","Polatlı","Pursaklar","Sincan","Şereflikoçhisar","Yenimahalle"];
     ['fIlce','iIlce','uIlce'].forEach(id=>ilceler.forEach(x=>document.getElementById(id).add(new Option(x,x))));
-    let ilanlar=JSON.parse(localStorage.getItem('ub_p_ilan'))||[{id:1,musteri:"Mehmet K.",baslik:"3+1 Daire Komple Boya Badana",ilce:"Mamak",alan:"Boya & Badana",detay:"Boş daire boyanacak. (Test Onay Şifresi: 1234)",tel:"05330000001",pin:"1234",teklifler:[{usta:"Ahmet Yılmaz Dekorasyon",fiyat:"14.500 TL",not:"Malzeme dahil 3 günde teslim.",tel:"05320000001",onayli:false}]}];
-    let ustalar=JSON.parse(localStorage.getItem('ub_p_usta'))||[{ad:"Ahmet Yılmaz Dekorasyon",ilce:"Mamak",alan:"Boya & Badana",aciklama:"15 yıllık tecrübe ile boya ve alçı sıva işleri."},{ad:"Başkent Seramik & Fayans",ilce:"Çankaya",alan:"Fayans & Seramik",aciklama:"Banyo, mutfak yenileme ve granit döşeme."}];
-    const sakla=()=>{localStorage.setItem('ub_p_ilan',JSON.stringify(ilanlar));localStorage.setItem('ub_p_usta',JSON.stringify(ustalar));};
-    const waAc=tel=>{let t=(tel||'').replace(/\D/g,'');t=t.startsWith('0')?'9'+t:(t.startsWith('90')?t:'90'+t);open('https://wa.me');};
+    let ilanlar=[{id:0,musteri:"Mehmet K.",baslik:"3+1 Daire Komple Boya Badana",ilce:"Mamak",alan:"Boya & Badana",detay:"Boş daire boyanacak. (Test PIN: 1234)",tel:"05330000001",pin:"1234",teklifler:[{usta:"Ahmet Yılmaz Dekorasyon",fiyat:"14.500 TL",not:"Malzeme dahil 3 günde teslim.",tel:"05320000001",onayli:false}]}];
+    let ustalar=[{ad:"Ahmet Yılmaz Dekorasyon",ilce:"Mamak",alan:"Boya & Badana",aciklama:"15 yıllık tecrübe ile boya ve alçı sıva işleri."},{ad:"Başkent Seramik & Fayans",ilce:"Çankaya",alan:"Fayans & Seramik",aciklama:"Banyo, mutfak yenileme ve granit döşeme."}];
+    const waAc=tel=>{let t=(tel||'').replace(/\D/g,'');t=t.startsWith('0')?'9'+t:(t.startsWith('90')?t:'90'+t);open('https://'+'wa.me/'+t,'_blank');};
     function sekme(ad,btn){['ilanlar','vitrin','ekle'].forEach(s=>document.getElementById('b-'+s).classList.add('hidden'));document.getElementById('b-'+ad).classList.remove('hidden');if(btn){document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}}
     function el(tag,txt,cls){const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e;}
+    async function guncelleTeklif(ilan){if(ilan.id)try{await fetch(SB+'ilanlar?id=eq.'+ilan.id,{method:'PATCH',headers:HDR,body:JSON.stringify({teklifler:ilan.teklifler})});}catch(e){}}
     function cizIlanlar(liste){
       const k=document.getElementById('ilanListe');k.innerHTML='';
       liste.forEach(ilan=>{
@@ -95,7 +98,7 @@
             tb.append(ok,b1,b2,b3);
           }else{
             const ob=el('button','Teklifi Kabul Et (Numaraları Aç)','btn-dark');
-            ob.onclick=()=>{const g=prompt('İlan onay şifresini (PIN) girin:');if(g===ilan.pin){t.onayli=true;sakla();cizIlanlar(ilanlar);}else if(g!==null)alert('Hatalı şifre! (Örnek: 1234)');};
+            ob.onclick=async()=>{const g=prompt('İlan onay şifresini (PIN) girin:');if(g===ilan.pin){t.onayli=true;cizIlanlar(ilanlar);await guncelleTeklif(ilan);}else if(g!==null)alert('Hatalı şifre! (Örnek: 1234)');};
             tb.append(ob);
           }
           d.append(tb);
@@ -104,7 +107,7 @@
         fBtn.style.marginTop='10px';
         const inU=el('input'),inF=el('input'),inN=el('input'),inT=el('input'),gBtn=el('button','Teklifi Gönder','wa-btn');
         inU.placeholder='Usta / Firma Adınız';inF.placeholder='Teklif Fiyatı (Örn: 12.000 TL)';inN.placeholder='Teklif Notunuz';inT.placeholder='Telefonunuz (Gizli kalır)';
-        gBtn.onclick=()=>{if(!inU.value||!inF.value||!inT.value)return alert('Usta adı, fiyat ve telefon girin.');ilan.teklifler=ilan.teklifler||[];ilan.teklifler.push({usta:inU.value,fiyat:inF.value,not:inN.value,tel:inT.value,onayli:false});sakla();cizIlanlar(ilanlar);alert('Teklifiniz gönderildi!');};
+        gBtn.onclick=async()=>{if(!inU.value||!inF.value||!inT.value)return alert('Usta adı, fiyat ve telefon girin.');ilan.teklifler=ilan.teklifler||[];ilan.teklifler.push({usta:inU.value,fiyat:inF.value,not:inN.value,tel:inT.value,onayli:false});cizIlanlar(ilanlar);await guncelleTeklif(ilan);alert('Teklifiniz gönderildi!');};
         form.append(inU,inF,inN,inT,gBtn);fBtn.onclick=()=>form.classList.toggle('hidden');d.append(fBtn,form);k.append(d);
       });
     }
@@ -112,7 +115,4 @@
       const k=document.getElementById('ustaListe');k.innerHTML='';
       liste.forEach(u=>{const d=el('div','','card'),h=el('h3',u.ad),p=el('p',u.aciklama),l=el('div','🔒 Usta numarası ilan teklifi onaylandığında açılır.');h.style.margin='6px 0';p.style.cssText='font-size:.9rem;color:#475569';l.style.cssText='font-size:.8rem;color:#64748b;margin-top:6px';d.append(el('span',u.alan+' - '+u.ilce,'badge'),h,p,l);k.append(d);});
     }
-    function filtrele(){const i=fIlce.value,a=fAlan.value;cizIlanlar(ilanlar.filter(x=>(!i||x.ilce===i)&&(!a||x.alan===a)));cizUstalar(ustalar.filter(x=>(!i||x.ilce===i)&&(!a||x.alan===a)));}
-  </script>
-</body>
-</html>
+
